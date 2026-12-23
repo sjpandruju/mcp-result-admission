@@ -89,7 +89,7 @@ class ConcurrencyTests(unittest.TestCase):
             completion = pool.submit(workflow.complete, task, ToolResult({"arrival_hour": 16}))
             try:
                 self.assertTrue(validating.wait(TIMEOUT))
-                # White-box assertion: validation really runs under the state lock.
+                # Validation must run while the state lock is held.
                 self.assertTrue(workflow._lock.locked())
                 revision = pool.submit(update)
                 self.assertTrue(update_entered.wait(TIMEOUT))

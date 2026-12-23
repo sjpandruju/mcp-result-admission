@@ -1,4 +1,4 @@
-"""Reproduce the article's six hand-constructed travel scenarios."""
+"""Compare three result admission policies on six travel scenarios."""
 from __future__ import annotations
 
 import argparse

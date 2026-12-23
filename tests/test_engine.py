@@ -1,4 +1,4 @@
-"""Unit tests for the lifecycle and application-level safety boundaries."""
+"""Unit tests for task lifecycle and admission rules."""
 from dataclasses import FrozenInstanceError
 import unittest
 

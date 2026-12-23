@@ -1,6 +1,6 @@
 """In-memory, deterministic result admission for one workflow.
 
-MCP transport and tool execution are deliberately outside this module.
+This module does not handle MCP transport or tool execution.
 """
 from __future__ import annotations
 
@@ -102,7 +102,7 @@ class TaskRecord:
 
 @dataclass(frozen=True)
 class ToolResult:
-    """Normalized synthetic tool response, not an MCP protocol object."""
+    """Normalized tool response, not an MCP protocol object."""
 
     data: Values
     is_error: bool = False
@@ -278,7 +278,7 @@ class Workflow:
                 else Reason.PLAN_CHANGED
             )
 
-        # The four conditions from the article, in the same order.
+        # Order matters: the first failing check is the reported reason.
         if record.dispatch_id not in self._wanted:
             return Decision(Reason.NOT_WANTED)
         for dep in record.dependencies:

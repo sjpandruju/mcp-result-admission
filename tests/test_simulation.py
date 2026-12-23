@@ -1,4 +1,4 @@
-"""Independent expectations taken from the submitted article's table."""
+"""Check every scenario and policy against a hand-written table."""
 import json
 from pathlib import Path
 import subprocess
@@ -9,7 +9,7 @@ from result_admission import Policy, Reason
 from result_admission.simulation import Counts, run_simulation, summarize
 
 # Each row is (expected validity, accept-all, plan-version, dependency-check).
-ARTICLE_TABLE = {
+EXPECTED = {
     "Arrival deadline changes": (False, True, False, False),
     "An unrelated requirement changes": (True, True, False, True),
     "An older attempt finishes after a newer one": (False, True, True, False),
@@ -19,18 +19,18 @@ ARTICLE_TABLE = {
 }
 
 
-class ArticleComparisonTests(unittest.TestCase):
-    def test_every_cell_matches_article(self):
+class PolicyComparisonTests(unittest.TestCase):
+    def test_every_decision_matches_expected(self):
         rows = run_simulation()
         self.assertEqual(len(rows), 18)
         self.assertEqual(len({(r.scenario, r.policy) for r in rows}), 18)
         for row in rows:
             with self.subTest(scenario=row.scenario, policy=row.policy):
-                expected_valid, *decisions = ARTICLE_TABLE[row.scenario]
+                expected_valid, *decisions = EXPECTED[row.scenario]
                 self.assertEqual(row.expected_valid, expected_valid)
                 self.assertEqual(row.decision.accepted, decisions[list(Policy).index(row.policy)])
 
-    def test_aggregate_counts_match_article(self):
+    def test_aggregate_counts(self):
         self.assertEqual(summarize(run_simulation()), {
             Policy.ACCEPT_ALL: Counts(4, 0, 2),
             Policy.PLAN_VERSION: Counts(3, 1, 2),
@@ -61,7 +61,7 @@ class ArticleComparisonTests(unittest.TestCase):
         self.assertEqual(len(actual["scenarios"]), 18)
         for row in actual["scenarios"]:
             self.assertEqual(
-                row["accepted"], ARTICLE_TABLE[row["scenario"]][
+                row["accepted"], EXPECTED[row["scenario"]][
                     1 + list(Policy).index(Policy(row["policy"]))
                 ]
             )

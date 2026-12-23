@@ -1,4 +1,4 @@
-"""Run the companion simulation with the original script filename."""
+"""Command-line entry point for the travel scenarios."""
 from result_admission.simulation import main
 
 if __name__ == "__main__":
