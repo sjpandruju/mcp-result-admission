@@ -1,0 +1,21 @@
+Scenario                                           Accept all      Plan version  Dependency check
+-------------------------------------------------------------------------------------------------
+Arrival deadline changes                               Accept            Reject            Reject
+An unrelated requirement changes                       Accept            Reject            Accept
+An older attempt finishes after a newer one            Accept            Accept            Reject
+A canceled task is marked as not wanted                Accept            Accept            Reject
+The result is current and valid                        Accept            Accept            Accept
+The result breaks an unchanged constraint              Accept            Accept            Reject
+
+Policy                    Invalid accepted  Valid rejected  Correct
+Accept all                              4               0        2/6
+Plan version                            3               1        2/6
+Dependency check                        0               0        6/6
+
+Dependency-check decisions:
+- Arrival deadline changes: dependency_changed (arrival_deadline)
+- An unrelated requirement changes: accepted
+- An older attempt finishes after a newer one: superseded_attempt
+- A canceled task is marked as not wanted: not_wanted
+- The result is current and valid: accepted
+- The result breaks an unchanged constraint: constraint_violation
